@@ -1,0 +1,105 @@
+/* Gumix loader: text with bounce effect and rainbow gradient */
+/**
+ * Autor: AzanoRivers | Claude Sonnet 4.5
+ * Applies a rainbow gradient text with elastic bounce animation
+ * Optimized for both light and dark themes
+ */
+
+.loader-gumix {
+	@apply inline-block text-center select-none;
+	font-family: var(--font-jersey);
+	
+	/* Brand colors */
+	--loader-pink: #ff69d0;
+
+	/* Dark theme: Rainbow gradient text */
+	background-image: linear-gradient(90deg,
+			#ff004c 0%,
+			#ffed00 25%,
+			#00c853 50%,
+			#00aaff 75%,
+			#ff004c 100%);
+	background-size: 200% 100%;
+	-webkit-background-clip: text;
+	background-clip: text;
+	color: transparent;
+	-webkit-text-fill-color: transparent;
+
+	/* Animations: rainbow gradient + bounce */
+	animation:
+		gumix-rainbow 3s linear infinite,
+		gumix-bounce 1.4s ease-in-out infinite;
+	
+	line-height: 1.2;
+	white-space: nowrap;
+	
+	/* GPU acceleration */
+	transform-origin: center center;
+	transform: translateZ(0);
+	backface-visibility: hidden;
+	
+	/* Sombra sutil */
+	filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+/* Light theme: Pink fill + rainbow stroke */
+:root:not(.dark) .loader-gumix,
+html:not(.dark) .loader-gumix {
+	/* Pink solid fill */
+	color: var(--loader-pink);
+	-webkit-text-fill-color: var(--loader-pink);
+	
+	/* Remove background gradient */
+	background-image: none;
+	-webkit-background-clip: border-box;
+	background-clip: border-box;
+	
+	/* Rainbow stroke effect */
+	-webkit-text-stroke-width: 2px;
+	paint-order: stroke fill;
+	
+	/* Gradient stroke con text-shadows */
+	text-shadow:
+		-2px -2px 0 #c4003a,
+		0 -2px 0 #d45900,
+		2px -2px 0 #d4b700,
+		2px 0 0 #007a32,
+		2px 2px 0 #0066b3,
+		0 2px 0 #5239c4,
+		-2px 2px 0 #c40099,
+		-2px 0 0 #c4003a;
+	
+	filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+}
+
+/* Rainbow gradient animation */
+@keyframes gumix-rainbow {
+	from { background-position: 0% 50%; }
+	to { background-position: 200% 50%; }
+}
+
+/* Bounce/gomita effect - suave y elástico */
+@keyframes gumix-bounce {
+	0%, 100% {
+		transform: scale(1);
+	}
+	30% {
+		transform: scale(1.08);
+	}
+	50% {
+		transform: scale(0.98);
+	}
+	70% {
+		transform: scale(1.03);
+	}
+	85% {
+		transform: scale(0.99);
+	}
+}
+
+/* Responsive: simplificar efectos en móviles */
+@media (max-width: 480px) {
+	.loader-gumix {
+		filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.2));
+	}
+}

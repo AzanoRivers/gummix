@@ -1,8 +1,13 @@
-interface GumixContextType {
-    theme: string;
-    userData: Object;
-    setTheme: (theme: string) => void;
-    setUserData: (data: Object) => void;
+interface UserData {
+    userActiveHud?: boolean;
+    // Agrega aquí otras propiedades de userData que uses
 }
 
-export type { GumixContextType };
+interface GumixContextType {
+    theme: string;
+    userData: UserData;
+    setTheme: (theme: string) => void;
+    setUserData: (data: UserData) => void;
+}
+
+export type { GumixContextType, UserData };

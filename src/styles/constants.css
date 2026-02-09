@@ -1,14 +1,5 @@
 /* Global design variables - Colors, fonts and constants */
 
-/* === Font Faces === */
-@font-face {
-  font-family: 'Jersey 10';
-  src: url('/fonts/Jersey10-Regular.ttf') format('truetype');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   /* === Typography === */
   --font-sans: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -25,6 +16,8 @@
   --color-pink-light: #f7cfea;
   --color-pink-shadow: rgba(248, 114, 201, 0.25);
   --color-blue: #00cdfb;
+  --color-pixel-darkblue: #201e43;
+  --color-pixel-yellow: #e3ff33;
   
   /* === Theme colors === */
   --color-background: #242424;
@@ -35,4 +28,7 @@
   /* === Transitions === */
   --transition-normal: 200ms cubic-bezier(0.4, 0, 0.2, 1);
   --transition-slow: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  
+  /* === Cursors === */
+  --cursor-pixel-hand: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAABFklEQVRYR9WXURLDIAhE6/0PbSdOtUpcd1Gnpv1KGpTHBpCE1/cXq+vrMph7dGvXZTtpfW10DCA5jrH1H0Jhs5E0hnZdCR+vb5S8Nn8mQCeS9BdSalYJqMBjAGzq59xAESN7VFVUgV8AZB/dZBR7QTFDCqGquvUBVVoEtgIwpQRzmANSFHgWQKExHdIrPeuMvQNDarXe6nC/AutgV3JW+6bgqQLeV8FekRtgV+ToDKEKnACYKsfZjjkam7a0ZpYTytwmgainpC3HvwBocgKOxqRjehoR9DFKNFYtOwCGYCszobeCbl26N6yyQ6g8X/Wex/rBPsNEV6qAMaJPMynIHQCoSqS9JSMmwef51LflTgCRszU7DvAGiV6mHWfsaVUAAAAASUVORK5CYII=), auto;
 }

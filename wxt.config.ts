@@ -6,6 +6,16 @@ export default defineConfig({
   modules: ['@wxt-dev/module-react'],
   manifest: {
     permissions: ['storage'],
+    web_accessible_resources: [
+      {
+        resources: ['fonts/*.ttf'],
+        matches: [
+          '*://play.pixels.xyz/*',
+          'https://www.azanorivers.com/*',
+          'http://www.azanorivers.com/*'
+        ]
+      }
+    ]
   },
   vite: () => ({
     plugins: [...tailwind()],

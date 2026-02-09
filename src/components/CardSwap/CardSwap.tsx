@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
+import { useGumixUser } from '@/hooks';
+import { GumixContextType } from '@/types/GumixContext';
 interface CardSwapProps {
   on?: string;
   off?: string;
@@ -16,29 +18,46 @@ interface CardSwapProps {
 export function CardSwap({ on = "ON", off = "OFF", onFunction = async () => { }, offFunction = async () => { } }: CardSwapProps) {
   // [STATES]
   const [stateSwap, setStateSwap] = useState<boolean>(false);
+  const { userData, setUserData } = useGumixUser();
+  const isUserAction = useRef(false);
+  
   // [FUNCTIONS]
   const handleSwap = () => {
     document.startViewTransition(() => {
-      setStateSwap(!stateSwap);
+      const newState = !stateSwap;
+      isUserAction.current = true;
+      setStateSwap(newState);
+      setUserData({ userActiveHud: newState });
     });
   }
   // [EFFECTS]
+  // run functions on swap change (only on user action)
   useEffect(() => {
-    if (stateSwap) {
-      onFunction();
-    } else {
-      offFunction();
+    if (isUserAction.current) {
+      if (stateSwap) {
+        onFunction();
+      } else {
+        offFunction();
+      }
+      isUserAction.current = false;
     }
-  }, [stateSwap]);
+  }, [stateSwap, onFunction, offFunction]);
+  
+  // sync with userActiveHud (only when loaded from storage)
+  useEffect(() => {
+    if (userData?.userActiveHud !== undefined && !isUserAction.current) {
+      setStateSwap(userData.userActiveHud);
+    }
+  }, [userData?.userActiveHud]);
 
   // [RENDER]
   return (
     <article className="h-full w-full flex justify-center items-center">
-      <div className="flex h-14 w-44 border-2 border-gumpix-pink dark:border-gumpix-pink-light rounded-md cursor-pointer text-gumpix-pink/30 dark:text-gumpix-pink-light/40" onClick={handleSwap}>
-        <div className={`w-2/4 h-full flex items-center justify-center text-4xl font-jersey  ${stateSwap && "font-bold bg-gumpix-pink text-gumpix-pink-light dark:text-background dark:bg-gumpix-pink-light"}`}>
+      <div className="flex h-14 w-44 border-2 border-gumix-pink dark:border-gumix-pink-light rounded-md cursor-pointer text-gumix-pink/30 dark:text-gumix-pink-light/40" onClick={handleSwap}>
+        <div className={`w-2/4 h-full flex items-center justify-center text-4xl font-jersey  ${stateSwap && "font-bold bg-gumix-pink text-gumix-pink-light dark:text-background dark:bg-gumix-pink-light"}`}>
           {on}
         </div>
-        <div className={`w-2/4 h-full flex items-center justify-center text-4xl font-jersey  ${!stateSwap && "font-bold bg-gumpix-pink dark:bg-gumpix-pink-light text-gumpix-pink-light dark:text-background"}`}>
+        <div className={`w-2/4 h-full flex items-center justify-center text-4xl font-jersey  ${!stateSwap && "font-bold bg-gumix-pink dark:bg-gumix-pink-light text-gumix-pink-light dark:text-background"}`}>
           {off}
         </div>
       </div>

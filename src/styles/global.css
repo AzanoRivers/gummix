@@ -1,28 +1,11 @@
 @import "tailwindcss";
+@import "./fonts.css";
 @import "./constants.css";
+@import "./animations.css";
+@import "./themevars.css";
 
-/* Dark mode variant usando selector de clase */
+/* Dark mode variant selector class */
 @custom-variant dark (&:is(.dark *));
-
-@theme {
-  /* Custom Tailwind 4 configuration */
-  --font-sans: var(--font-sans);
-  --font-jersey: var(--font-jersey);
-
-  /* Text shadows */
-  --text-shadow-pink-bottom: var(--text-shadow-pink-bottom);
-  --text-shadow-pink-light-bottom: var(--text-shadow-pink-light-bottom);
-
-  /* Colors in theme */
-  --color-gumpix-pink: var(--color-pink);
-  --color-gumpix-pink-light: var(--color-pink-light);
-  --color-gumpix-blue: var(--color-blue);
-  /* Background */
-  --color-background: var(--color-background);
-  --color-background-light: var(--color-background-light);
-  --color-text: var(--color-text);
-  --color-text-light: var(--color-text-light);
-}
 
 html,
 body,
@@ -37,6 +20,14 @@ body,
   color-scheme: light dark;
   background-color: var(--color-background);
   color: var(--color-text);
+}
+
+@layer utilities {
+  /* Custom cursor for the entire HUD */
+  .cursor-pixel-hand,
+  .cursor-pixel-hand * {
+    cursor: var(--cursor-pixel-hand) !important;
+  }
 }
 
 @media (prefers-color-scheme: light) {

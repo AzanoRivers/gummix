@@ -1,0 +1,21 @@
+@theme {
+  /* Custom Tailwind 4 configuration */
+  --font-sans: var(--font-sans);
+  --font-jersey: var(--font-jersey);
+
+  /* Text shadows */
+  --text-shadow-pink-bottom: var(--text-shadow-pink-bottom);
+  --text-shadow-pink-light-bottom: var(--text-shadow-pink-light-bottom);
+
+  /* Colors in theme */
+  --color-gumix-pink: var(--color-pink);
+  --color-gumix-pink-light: var(--color-pink-light);
+  --color-gumix-blue: var(--color-blue);
+  --color-pixel-darkblue: var(--color-pixel-darkblue);
+  --color-pixel-yellow: var(--color-pixel-yellow);
+  /* Background */
+  --color-background: var(--color-background);
+  --color-background-light: var(--color-background-light);
+  --color-text: var(--color-text);
+  --color-text-light: var(--color-text-light);
+}

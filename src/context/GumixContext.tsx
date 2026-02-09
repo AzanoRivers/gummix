@@ -1,5 +1,5 @@
-import React, { createContext, useState, ReactNode } from 'react';
-import { GumixContextType } from '@/types/GumixContext';
+import { createContext, useState, ReactNode } from 'react';
+import { GumixContextType, UserData } from '@/types/GumixContext';
 
 // [INTERFACES]
 interface GumixProviderProps {
@@ -9,13 +9,13 @@ interface GumixProviderProps {
 export const GumixContext = createContext<GumixContextType>({
     theme: '',
     userData: {},
-    setTheme: () => {},
-    setUserData: () => {},
+    setTheme: () => { },
+    setUserData: () => { },
 } as GumixContextType);
 // [PROVIDER & HOOK]
 export const GumixProvider: React.FC<GumixProviderProps> = ({ children }) => {
     const [theme, setTheme] = useState<string>('light');
-    const [userData, setUserData] = useState<Object>({});
+    const [userData, setUserData] = useState<UserData>({});
     return (
         <GumixContext.Provider value={{ theme, userData, setTheme, setUserData }}>
             {children}

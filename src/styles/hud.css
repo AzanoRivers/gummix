@@ -1,0 +1,69 @@
+@import "tailwindcss";
+@import "./constants.css";
+@import "./themevars.css";
+@import "./animations.css";
+/* Note: @font-face with dynamic URL is injected via fontInjection.ts */
+/* Note: font utilities are imported directly in content script */
+
+/* Tailwind theme configuration for custom font in Shadow DOM */
+@theme {
+  --font-family-jersey: 'Jersey 10', system-ui, sans-serif;
+  
+  /* HUD-specific hover colors */
+  --hud-glow-subtle: rgba(255, 105, 208, 0.15);
+  --hud-glow-medium: rgba(255, 105, 208, 0.25);
+}
+
+/* Shadow DOM base styles */
+* {
+  box-sizing: border-box;
+}
+
+/* Reset inheritance from parent document */
+:host {
+    /* Don't use 'all: initial' as it conflicts with inline styles */
+    display: block;
+    contain: layout style paint;
+}
+
+/* Custom hover effect utilities */
+@layer utilities {
+  /* Custom cursor for the entire HUD */
+  .cursor-pixel-hand,
+  .cursor-pixel-hand * {
+    cursor: var(--cursor-pixel-hand) !important;
+  }
+
+  /* Class that ALWAYS applies the glow effect */
+  .logo-glow {
+    transform: scale(1.05) translateY(-2px) !important;
+    animation: glow-pulse 1.5s ease-in-out infinite !important;
+    transition: transform 0.3s ease-out !important;
+  }
+
+  /* Class for hover-only effect */
+  .logo-glow-hover {
+    transition: filter 0.3s ease-out, transform 0.3s ease-out;
+  }
+  
+  .logo-glow-hover:hover {
+    filter: drop-shadow(0 0 4px var(--color-pink))
+            drop-shadow(0 0 12px var(--hud-glow-subtle))
+            drop-shadow(0 0 20px var(--hud-glow-subtle));
+    transform: scale(1.05) translateY(-2px);
+    animation: glow-pulse 1.5s ease-in-out infinite;
+  }
+}
+
+@keyframes glow-pulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px var(--color-pink))
+            drop-shadow(0 0 12px var(--hud-glow-subtle))
+            drop-shadow(0 0 20px var(--hud-glow-subtle));
+  }
+  50% {
+    filter: drop-shadow(0 0 6px var(--color-pink))
+            drop-shadow(0 0 16px var(--hud-glow-medium))
+            drop-shadow(0 0 28px var(--hud-glow-subtle));
+  }
+}

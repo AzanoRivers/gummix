@@ -1,37 +1,56 @@
 /**
  * Content Script Entry Point - Injects Gumix HUD into Pixels.xyz
- * @author AzanoRivers | VibeCoding with Claude Sonnet 4.5
+ * @author AzanoRivers | Claude Sonnet 4.5
  */
-import './style.css';
 import ReactDOM from 'react-dom/client';
-import App from './App';
+import { App } from './App';
+import { injectFontFace, preloadFont } from './fontInjection';
+import '@/styles/hud.css';
+import './font-utilities.css';
 
 export default defineContentScript({
-  matches: ['*://play.pixels.xyz/*'],
+  matches: [
+    '*://play.pixels.xyz/*',
+    'https://www.azanorivers.com/*',
+    'http://www.azanorivers.com/*'
+  ],
   runAt: 'document_end',
   cssInjectionMode: 'ui', // Inject CSS into Shadow DOM instead of page
   async main(ctx) {
-    console.log('[Gumix HUD] Content script loaded on Pixels!');
+    // Get font URL first
+    const fontUrl = browser.runtime.getURL('/fonts/Jersey10-Regular.ttf');
     const ui = await createShadowRootUi(ctx, {
       name: 'gumix-hud',
       position: 'overlay',
       anchor: 'body',
       append: 'last',
-      onMount: (container) => {
+      onMount: async (container) => {
+        // Get the shadow root
+        const shadowRoot = container.getRootNode() as ShadowRoot;
+        
+        // Inject only @font-face with dynamic URL (static styles are in CSS)
+        injectFontFace(shadowRoot, fontUrl);
+        // Preload the font
+        await preloadFont(fontUrl);
+        
         // Create wrapper div for React root
         const wrapper = document.createElement('div');
         container.append(wrapper);
+        
         // Mount React app
         const root = ReactDOM.createRoot(wrapper);
         root.render(<App />);
-        console.log('[Gumix HUD] React UI mounted successfully!');
+        
         return { root, wrapper };
       },
       onRemove: (elements) => {
-        // Cleanup when UI is removed
-        elements?.root.unmount();
-        elements?.wrapper.remove();
-        console.log('[Gumix HUD] React UI unmounted');
+        // Cleanup when UI is removed (synchronous)
+        elements?.then(({ root, wrapper }) => {
+          root?.unmount();
+          wrapper?.remove();
+        }).catch(err => {
+          console.error('[Gumix HUD] Error during cleanup:', err);
+        });
       },
     });
     // Mount the UI

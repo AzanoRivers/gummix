@@ -1,0 +1,13 @@
+/* Font declarations for popup/options pages */
+@font-face {
+  font-family: 'Jersey 10';
+  src: url('/fonts/Jersey10-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Tailwind theme configuration for custom font */
+@theme {
+  --font-family-jersey: 'Jersey 10', system-ui, sans-serif;
+}

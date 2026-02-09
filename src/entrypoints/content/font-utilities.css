@@ -1,0 +1,26 @@
+/**
+ * Font utilities for Shadow DOM content script
+ * @author AzanoRivers | Claude Sonnet 4.5
+ * 
+ * Static font styles for content injected into external pages.
+ * Note: @font-face is injected via TypeScript because it requires
+ * browser.runtime.getURL() to resolve the extension's font URL.
+ * This file contains only styles that don't need dynamic URLs.
+ */
+
+/* Global font smoothing */
+* {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Font Jersey utility class */
+.font-jersey,
+[class*="font-jersey"] {
+  font-family: 'Jersey 10', system-ui, -apple-system, sans-serif;
+}
+
+/* Ensure headings inherit font-family */
+h1, h2, h3, h4, h5, h6 {
+  font-family: inherit;
+}

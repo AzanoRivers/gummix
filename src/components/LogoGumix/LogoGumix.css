@@ -2,8 +2,8 @@
 
 .logo-image {
   @apply block;
-  will-change: filter;
-  transition: filter var(--transition-normal);
+  will-change: filter, transform;
+  transition: filter 0.15s ease-out, transform 0.15s ease-out;
 }
 
 .logo-image:hover {
